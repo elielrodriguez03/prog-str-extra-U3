@@ -27,43 +27,98 @@ public class PrestamoKitLimpiezaService {
     }
 
     public String agregar(String nombreSolicitante, String cantidadKits, String estadoPrestamo) {
-        // TODO:
-        // 1. Validar que nombreSolicitante no esté vacío.
-        // 2. Validar que cantidadKits no esté vacía.
-        // 3. Validar que cantidadKits sea un número entero mayor que 0 y menor o igual a 4.
-        // 4. Validar que estadoPrestamo no sea null.
-        // 5. Validar que no exista otro registro con el mismo nombreSolicitante.
-        // 6. Si todo está bien, crear un objeto PrestamoKitLimpieza y guardarlo en repository.
-        // 7. Regresar null cuando el registro se guarde correctamente.
-        return "Completa la lógica de agregar en el service";
+
+        if (nombreSolicitante == null || nombreSolicitante.trim().isEmpty()) {
+            return "El nombre es obligatorio";
+        }
+
+        if (cantidadKits == null || cantidadKits.trim().isEmpty()) {
+            return "La cantidad es obligatoria";
+        }
+
+        if (!esCantidadValida(cantidadKits)) {
+            return "La cantidad debe ser un número entre 1 y 4";
+        }
+
+        if (estadoPrestamo == null) {
+            return "Selecciona un estado";
+        }
+
+        PrestamoKitLimpieza existente = repository.buscarPorNombreSolicitante(nombreSolicitante.trim());
+        if (existente != null) {
+            return "Ya existe un registro con ese nombre";
+        }
+
+        PrestamoKitLimpieza nuevo = new PrestamoKitLimpieza(
+                nombreSolicitante.trim(),
+                cantidadKits.trim(),
+                estadoPrestamo
+        );
+
+        repository.guardar(nuevo);
+
+        return null;
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String cantidadKits, String estadoPrestamo) {
-        // TODO:
-        // 1. Validar que nombreOriginal no sea null ni vacío.
-        // 2. Validar que nombreNuevo no esté vacío.
-        // 3. Validar que cantidadKits no esté vacía.
-        // 4. Validar que cantidadKits sea un número entero mayor que 0 y menor o igual a 4.
-        // 5. Validar que estadoPrestamo no sea null.
-        // 6. Buscar el registro original usando nombreOriginal.
-        // 7. Si no existe, regresar mensaje de error.
-        // 8. Si el nombre cambió, validar que el nuevo nombre no esté repetido.
-        // 9. Si todo está bien, actualizar los atributos del objeto encontrado.
-        // 10. Regresar null si todo salió bien.
-        return "Completa la lógica de actualizar en el service";
+
+        if (nombreOriginal == null || nombreOriginal.trim().isEmpty()) {
+            return "Primero busca un registro";
+        }
+
+        if (nombreNuevo == null || nombreNuevo.trim().isEmpty()) {
+            return "El nombre es obligatorio";
+        }
+
+        if (cantidadKits == null || cantidadKits.trim().isEmpty()) {
+            return "La cantidad es obligatoria";
+        }
+
+        if (!esCantidadValida(cantidadKits)) {
+            return "La cantidad debe ser un número entre 1 y 4";
+        }
+
+        if (estadoPrestamo == null) {
+            return "Selecciona un estado";
+        }
+
+        PrestamoKitLimpieza registro = repository.buscarPorNombreSolicitante(nombreOriginal.trim());
+
+        if (registro == null) {
+            return "Registro no encontrado";
+        }
+
+        if (!nombreOriginal.equalsIgnoreCase(nombreNuevo.trim())) {
+            PrestamoKitLimpieza existente = repository.buscarPorNombreSolicitante(nombreNuevo.trim());
+            if (existente != null) {
+                return "Ya existe un registro con ese nombre";
+            }
+        }
+
+        registro.setNombreSolicitante(nombreNuevo.trim());
+        registro.setCantidadKits(cantidadKits.trim());
+        registro.setEstadoPrestamo(estadoPrestamo);
+
+        return null;
     }
 
     public String eliminar(String nombreSolicitante) {
-        // TODO:
-        // 1. Validar que nombreSolicitante no esté vacío.
-        // 2. Buscar si existe el registro.
-        // 3. Si no existe, regresar mensaje de error.
-        // 4. Si existe, eliminarlo desde repository.
-        // 5. Regresar null si se eliminó correctamente.
-        return "Completa la lógica de eliminar en el service";
+
+        if (nombreSolicitante == null || nombreSolicitante.trim().isEmpty()) {
+            return "El nombre es obligatorio";
+        }
+
+        PrestamoKitLimpieza existente = repository.buscarPorNombreSolicitante(nombreSolicitante.trim());
+
+        if (existente == null) {
+            return "Registro no encontrado";
+        }
+
+        repository.eliminarPorNombreSolicitante(nombreSolicitante.trim());
+
+        return null;
     }
 
-    // Método de ejemplo: les puede servir como apoyo para la validación numérica y de rango.
     public boolean esCantidadValida(String cantidadKits) {
         if (cantidadKits == null || cantidadKits.trim().isEmpty()) {
             return false;
