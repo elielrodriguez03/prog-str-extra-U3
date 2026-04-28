@@ -26,7 +26,6 @@ public class MainController {
 
     private final PrestamoKitLimpiezaService service = new PrestamoKitLimpiezaService();
 
-    // Aquí se guarda el nombre original del registro encontrado o seleccionado.
     private String nombreOriginal;
 
     @FXML
@@ -34,7 +33,6 @@ public class MainController {
         cargarEstados();
         actualizarLista();
 
-        // También se puede cargar un registro seleccionándolo en el ListView.
         lvRegistros.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 cargarSeleccionado(newValue);
@@ -51,12 +49,21 @@ public class MainController {
 
     @FXML
     public void agregar() {
-        // TODO:
-        // 1. Leer los datos de los controles.
-        // 2. Mandarlos al service.
-        // 3. Si el service regresa mensaje de error, mostrarlo.
-        // 4. Si todo salió bien, llamar actualizarLista(), limpiar() y mostrar éxito.
-        mostrarMensaje("Pendiente", "Completa la lógica de agregar en el controller", Alert.AlertType.INFORMATION);
+
+        String nombre = txtNombreSolicitante.getText();
+        String cantidad = txtCantidadKits.getText();
+        String estado = cbEstadoPrestamo.getValue();
+
+        String resultado = service.agregar(nombre, cantidad, estado);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+            return;
+        }
+
+        actualizarLista();
+        limpiar();
+        mostrarMensaje("Éxito", "Registro agregado correctamente", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -72,28 +79,43 @@ public class MainController {
         txtCantidadKits.setText(registro.getCantidadKits());
         cbEstadoPrestamo.setValue(registro.getEstadoPrestamo());
 
-        // Guardamos el nombre original para usarlo después en actualizar.
         nombreOriginal = registro.getNombreSolicitante();
     }
 
     @FXML
     public void actualizar() {
-        // TODO:
-        // 1. Recordar que NO se agrega un registro nuevo.
-        // 2. Deben usar nombreOriginal para localizar el registro original.
-        // 3. Leer lo que el usuario modificó en los mismos controles.
-        // 4. Mandar esos datos al service.
-        // 5. Si salió bien, refrescar lista y limpiar.
-        mostrarMensaje("Pendiente", "Completa la lógica de actualizar en el controller", Alert.AlertType.INFORMATION);
+
+        String nombreNuevo = txtNombreSolicitante.getText();
+        String cantidad = txtCantidadKits.getText();
+        String estado = cbEstadoPrestamo.getValue();
+
+        String resultado = service.actualizar(nombreOriginal, nombreNuevo, cantidad, estado);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+            return;
+        }
+
+        actualizarLista();
+        limpiar();
+        mostrarMensaje("Éxito", "Registro actualizado correctamente", Alert.AlertType.INFORMATION);
     }
 
     @FXML
     public void eliminar() {
-        // TODO:
-        // 1. Tomar el nombre escrito en txtNombreSolicitante.
-        // 2. Mandarlo al service para eliminar.
-        // 3. Si sí se elimina, actualizar la lista y limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de eliminar en el controller", Alert.AlertType.INFORMATION);
+
+        String nombre = txtNombreSolicitante.getText();
+
+        String resultado = service.eliminar(nombre);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+            return;
+        }
+
+        actualizarLista();
+        limpiar();
+        mostrarMensaje("Éxito", "Registro eliminado correctamente", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -105,7 +127,6 @@ public class MainController {
         nombreOriginal = null;
     }
 
-    // Método de ejemplo ya resuelto: refresca el ListView con el contenido de la lista.
     private void actualizarLista() {
         lvRegistros.getItems().clear();
         List<PrestamoKitLimpieza> registros = service.obtenerTodos();
@@ -114,7 +135,6 @@ public class MainController {
         }
     }
 
-    // Método de ejemplo ya resuelto: permite cargar datos desde el ListView.
     private void cargarSeleccionado(String textoSeleccionado) {
         List<PrestamoKitLimpieza> registros = service.obtenerTodos();
         for (int i = 0; i < registros.size(); i++) {
