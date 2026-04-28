@@ -51,13 +51,23 @@ public class MainController {
 
     @FXML
     public void agregar() {
-        // TODO:
-        // 1. Leer los datos de los controles.
-        // 2. Mandarlos al service.
-        // 3. Si el service regresa mensaje de error, mostrarlo.
-        // 4. Si todo salió bien, llamar actualizarLista(), limpiar() y mostrar éxito.
-        mostrarMensaje("Pendiente", "Completa la lógica de agregar en el controller", Alert.AlertType.INFORMATION);
+        String nombreSolicitante = txtNombreSolicitante.getText();
+        String cantidadKits = txtCantidadKits.getText();
+        String estadoPrestamo = cbEstadoPrestamo.getValue();
+
+        String resultadoOperacion = service.agregar(nombreSolicitante, cantidadKits, estadoPrestamo);
+
+        if (resultadoOperacion != null) {
+            mostrarMensaje("Error", resultadoOperacion, Alert.AlertType.WARNING);
+        } else {
+            actualizarLista();
+            limpiar();
+            mostrarMensaje("Exito", "Registro guardado", Alert.AlertType.INFORMATION);
+        }
     }
+
+
+
 
     @FXML
     public void buscar() {
@@ -78,22 +88,37 @@ public class MainController {
 
     @FXML
     public void actualizar() {
-        // TODO:
-        // 1. Recordar que NO se agrega un registro nuevo.
-        // 2. Deben usar nombreOriginal para localizar el registro original.
-        // 3. Leer lo que el usuario modificó en los mismos controles.
-        // 4. Mandar esos datos al service.
-        // 5. Si salió bien, refrescar lista y limpiar.
-        mostrarMensaje("Pendiente", "Completa la lógica de actualizar en el controller", Alert.AlertType.INFORMATION);
+        if (nombreOriginal == null) {
+            mostrarMensaje("Aviso", "Seleccione un registro", Alert.AlertType.WARNING);
+            return;
+        }
+
+        String nombreNuevo = txtNombreSolicitante.getText();
+        String cantidadKits = txtCantidadKits.getText();
+        String estadoPrestamo = cbEstadoPrestamo.getValue();
+
+        String resultadoActualizacion = service.actualizar(nombreOriginal, nombreNuevo, cantidadKits, estadoPrestamo);
+
+        if (resultadoActualizacion != null) {
+            mostrarMensaje("Error", resultadoActualizacion, Alert.AlertType.WARNING);
+        } else {
+            actualizarLista();
+            limpiar();
+            mostrarMensaje("Exito", "Registro actualizado", Alert.AlertType.INFORMATION);
+        }
     }
 
     @FXML
     public void eliminar() {
-        // TODO:
-        // 1. Tomar el nombre escrito en txtNombreSolicitante.
-        // 2. Mandarlo al service para eliminar.
-        // 3. Si sí se elimina, actualizar la lista y limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de eliminar en el controller", Alert.AlertType.INFORMATION);
+        String nom = txtNombreSolicitante.getText();
+        String res = service.eliminar(nom);
+        if (res != null) {
+            mostrarMensaje("Error", res, Alert.AlertType.WARNING);
+        } else {
+            actualizarLista();
+            limpiar();
+            mostrarMensaje("Exito", "Registro eliminado", Alert.AlertType.INFORMATION);
+        }
     }
 
     @FXML
