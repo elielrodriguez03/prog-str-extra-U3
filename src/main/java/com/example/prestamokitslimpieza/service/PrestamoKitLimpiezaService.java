@@ -35,7 +35,33 @@ public class PrestamoKitLimpiezaService {
         // 5. Validar que no exista otro registro con el mismo nombreSolicitante.
         // 6. Si todo está bien, crear un objeto PrestamoKitLimpieza y guardarlo en repository.
         // 7. Regresar null cuando el registro se guarde correctamente.
-        return "Completa la lógica de agregar en el service";
+        try {
+            int kitInt = Integer.parseInt(cantidadKits);
+            if (nombreSolicitante.isEmpty()) {
+                return "error";
+            }
+            if (cantidadKits.isEmpty()) {
+                return "Error";
+            }
+            if (kitInt < 0) {
+                return "error";
+            }
+            if (kitInt > 4) {
+                return "error";
+            }
+            if (estadoPrestamo == null) {
+                return "error";
+            }
+            PrestamoKitLimpieza resultado = buscarPorNombreSolicitante(nombreSolicitante);
+            if (resultado != null){
+                return "error";
+            }
+            PrestamoKitLimpieza p = new PrestamoKitLimpieza(nombreSolicitante, estadoPrestamo, cantidadKits);
+            repository.guardar(p);
+        }catch (NumberFormatException e) {
+            return "Error";
+        }
+        return null;
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String cantidadKits, String estadoPrestamo) {
@@ -50,8 +76,42 @@ public class PrestamoKitLimpiezaService {
         // 8. Si el nombre cambió, validar que el nuevo nombre no esté repetido.
         // 9. Si todo está bien, actualizar los atributos del objeto encontrado.
         // 10. Regresar null si todo salió bien.
-        return "Completa la lógica de actualizar en el service";
+        try{
+            int kitInt = Integer.parseInt(cantidadKits);
+            if (nombreOriginal == null || nombreOriginal.isEmpty()){
+                return "error";
+            }
+            if (nombreNuevo.isEmpty()){
+                return "error";
+            }
+            if (cantidadKits.isEmpty()){
+                return "error";
+            }
+            if (kitInt <  0 ){
+                return "error";
+            }
+            if (kitInt > 4){
+                return "Error";
+            }
+            if (estadoPrestamo == null) {
+                return "error";
+            }
+            PrestamoKitLimpieza resultado = repository.buscarPorNombreSolicitante(nombreNuevo);
+            if (resultado == null){
+                return "error";
+            }else {
+                if (nombreNuevo.equalsIgnoreCase(nombreOriginal)) {
+                    return "error";
+                }
+                actualizar(nombreNuevo, nombreOriginal, cantidadKits, estadoPrestamo);
+            }
+
+        }catch (NumberFormatException e){
+            return "error";
+        }
+        return null;
     }
+
 
     public String eliminar(String nombreSolicitante) {
         // TODO:
@@ -60,7 +120,19 @@ public class PrestamoKitLimpiezaService {
         // 3. Si no existe, regresar mensaje de error.
         // 4. Si existe, eliminarlo desde repository.
         // 5. Regresar null si se eliminó correctamente.
-        return "Completa la lógica de eliminar en el service";
+        try {
+            if (nombreSolicitante.isEmpty()) {
+                return "error";
+            }
+            PrestamoKitLimpieza resultado = repository.buscarPorNombreSolicitante(nombreSolicitante);
+            if (resultado == null) {
+                return "error";
+            }
+            repository.eliminarPorNombreSolicitante(nombreSolicitante);
+        } catch (NumberFormatException e){
+            return "Error";
+        }
+        return null;
     }
 
     // Método de ejemplo: les puede servir como apoyo para la validación numérica y de rango.
