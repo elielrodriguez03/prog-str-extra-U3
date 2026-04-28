@@ -28,6 +28,29 @@ public class PrestamoKitLimpiezaService {
 
     public String agregar(String nombreSolicitante, String cantidadKits, String estadoPrestamo) {
         // TODO:
+        if(nombreSolicitante == null || nombreSolicitante.isBlank()){
+            return "El nombre no puede estar vacio";
+        }
+
+        if(cantidadKits == null || cantidadKits.isBlank()){
+            return "La cantidad no puede estar vacia";
+        }
+
+        int cantidad = Integer.parseInt(cantidadKits);
+        if(cantidad < 0 && cantidad > 4){
+            return "El numero debe ser entre 0 y 4";
+        }
+
+        if(estadoPrestamo == null){
+            return "Debes escoger estado";
+        }
+
+        if(repository.buscarPorNombreSolicitante(nombreSolicitante) != null){
+            return "Este nombre ya existe";
+        }
+
+
+
         // 1. Validar que nombreSolicitante no esté vacío.
         // 2. Validar que cantidadKits no esté vacía.
         // 3. Validar que cantidadKits sea un número entero mayor que 0 y menor o igual a 4.
@@ -35,11 +58,37 @@ public class PrestamoKitLimpiezaService {
         // 5. Validar que no exista otro registro con el mismo nombreSolicitante.
         // 6. Si todo está bien, crear un objeto PrestamoKitLimpieza y guardarlo en repository.
         // 7. Regresar null cuando el registro se guarde correctamente.
-        return "Completa la lógica de agregar en el service";
+        return null;
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String cantidadKits, String estadoPrestamo) {
         // TODO:
+        if(nombreOriginal == null || nombreOriginal.isBlank()){
+            return "No puede estar vacio";
+        }
+
+        if(nombreNuevo == null || nombreNuevo.isBlank()){
+            return "No puede estar vacio";
+        }
+
+
+        if(cantidadKits == null || cantidadKits.isBlank()){
+            return "No puede estar vacio";
+        }
+
+        int cantidad = Integer.parseInt(cantidadKits);
+        if (cantidad < 0 || cantidad > 4) {
+            return "El numero debe ser entre 0 y 4";
+        }
+
+        if(estadoPrestamo == null){
+            return "Debes escoger estado";
+        }
+
+        if(repository.buscarPorNombreSolicitante(nombreOriginal) != null){
+            return "Este nombre ya existe";
+        }
+
         // 1. Validar que nombreOriginal no sea null ni vacío.
         // 2. Validar que nombreNuevo no esté vacío.
         // 3. Validar que cantidadKits no esté vacía.
@@ -55,6 +104,12 @@ public class PrestamoKitLimpiezaService {
 
     public String eliminar(String nombreSolicitante) {
         // TODO:
+        if(nombreSolicitante == null || nombreSolicitante.isBlank()){
+            return "No puede estar vacio";
+        }
+
+
+
         // 1. Validar que nombreSolicitante no esté vacío.
         // 2. Buscar si existe el registro.
         // 3. Si no existe, regresar mensaje de error.
